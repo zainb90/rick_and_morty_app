@@ -33,6 +33,12 @@ class AppTextStyles {
     fontWeight: FontWeight.w900,
     color: AppColors.appText,
   );
+    static const TextStyle primaryLargeLight = TextStyle(
+    fontFamily: AppFonts.primaryFont,
+    fontSize: 22,
+    fontWeight: FontWeight.w600,
+    color: AppColors.appText,
+  );
 
   static const TextStyle primaryMedium = TextStyle(
     fontFamily: AppFonts.primaryFont,
@@ -40,19 +46,21 @@ class AppTextStyles {
     fontWeight: FontWeight.w800,
     color: AppColors.appText,
   );
+  
 
-  static const TextStyle greenLabel = TextStyle(
+  static const TextStyle label = TextStyle(
     fontFamily: AppFonts.primaryFont,
     fontSize: 16,
     fontWeight: FontWeight.w800,
-    color: AppColors.appPrimary,
+   
   );
-  static const TextStyle blueLabel = TextStyle(
-    fontFamily: AppFonts.primaryFont,
+    static const TextStyle labelLite = TextStyle(
+    fontFamily: AppFonts.secondaryFont,
     fontSize: 16,
-    fontWeight: FontWeight.w800,
-    color: AppColors.appSecondry,
+    fontWeight: FontWeight.w500,
+   
   );
+  
 
   // Secondary Font: Inter
 
@@ -65,7 +73,7 @@ class AppTextStyles {
 
   static const TextStyle secondaryMedium = TextStyle(
     fontFamily: AppFonts.secondaryFont,
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: FontWeight.w600,
     color: AppColors.appTextSecondary,
   );

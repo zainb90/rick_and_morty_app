@@ -36,7 +36,7 @@ class CharacterStatusWidget extends StatelessWidget {
 
       ), 
       SizedBox(width: 10,),
-      Text(status , style:AppTextStyles.greenLabel.copyWith(
+      Text(status , style:AppTextStyles.label.copyWith(
         color: statusColor
       ) ,)
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rick_and_morty_app/buisiness_logic/cubit/characters_cubit.dart';
 import 'package:rick_and_morty_app/constants/string.dart';
+import 'package:rick_and_morty_app/data/models/characters.dart';
 import 'package:rick_and_morty_app/data/repositiry/characters_repositry.dart';
 import 'package:rick_and_morty_app/data/web_services/characters_web_services.dart';
 import 'package:rick_and_morty_app/presentation/screens/charachters_screen.dart';
@@ -18,6 +19,7 @@ class AppRouter {
       charactersRepository: charactersRepository,
     );
   }
+
   Route generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case characterScreen:
@@ -28,8 +30,9 @@ class AppRouter {
           ),
         );
       case characterDetailsScreen:
+      final seectedCharacter = settings.arguments as Character;
         return MaterialPageRoute(
-          builder: (_) => const CharacterDetailsScreen(),
+          builder: (_) =>  CharacterDetailsScreen(character: seectedCharacter,),
         );
       default:
         return MaterialPageRoute(

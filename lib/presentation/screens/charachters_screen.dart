@@ -17,8 +17,7 @@ class CharachtersScreen extends StatefulWidget {
 
 class _CharachtersScreenState extends State<CharachtersScreen> {
   List<Character> allCharacters = [];
-  List<Character> ?searchedAllCharacters;
-  late List<dynamic> displayedCharacter=[];
+  List<Character>? searchedAllCharacters;
   @override
   void initState() {
     super.initState();
@@ -58,7 +57,7 @@ class _CharachtersScreenState extends State<CharachtersScreen> {
   }
 
   Widget buildLoadedGridView() {
-    final characterToShow = searchedAllCharacters ??allCharacters ;
+    final characterToShow = searchedAllCharacters ?? allCharacters;
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: GridView.builder(
@@ -84,9 +83,16 @@ class _CharachtersScreenState extends State<CharachtersScreen> {
       appBar: SearchedAppbar(
         onSearchChanged: addSearshedForItemsToSearchedList,
       ),
-      body: Column(children: [ SearchBarWidget(allCharacters:allCharacters ,onSearchChanged: (result){
-        displayedCharacter=result;
-      },),StatusFilterWidget(), Expanded(child: blocBuilderWidget())]),
+      body: Column(
+        children: [
+          SearchBarWidget(
+            allCharacters: allCharacters,
+            onSearchChanged: (value) {},
+          ),
+          StatusFilterWidget(),
+          Expanded(child: blocBuilderWidget()),
+        ],
+      ),
     );
   }
 }

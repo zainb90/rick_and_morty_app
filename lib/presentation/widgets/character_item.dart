@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:rick_and_morty_app/constants/app_colors.dart';
 import 'package:rick_and_morty_app/constants/app_text_style.dart';
+import 'package:rick_and_morty_app/constants/string.dart';
 import 'package:rick_and_morty_app/data/models/characters.dart';
 import 'package:rick_and_morty_app/presentation/widgets/character_status_widget.dart';
 
@@ -20,37 +21,44 @@ class CharacterItem extends StatelessWidget {
         color: AppColors.appSurface,
         borderRadius: BorderRadius.circular(20),
       ),
-      child: GridTile(
-        child: Padding(
-          padding: const EdgeInsets.only(right: 10.0, left: 10.0 , top :16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap:()=> Navigator.pushNamed(context,arguments: character, characterDetailsScreen ),
 
-                decoration: BoxDecoration(
-                  color: AppColors.appBackground,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                height: 180,
-                child: character.image.isNotEmpty
-                    ? FadeInImage.assetNetwork(
-                        width: double.infinity,
-                        placeholder: "lib/assets/images/loading.gif",
-                        image: character.image,
-                        fit: BoxFit.cover,
-                      )
-                    : Image.asset(
-                        "lib/assets/images/Placeholder.gif",
-                        fit: BoxFit.cover,
-                      ),
+        child: Hero(
+          tag:character.charId ,
+          child: GridTile(
+            child: Padding(
+              padding: const EdgeInsets.only(right: 10.0, left: 10.0 , top :16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    clipBehavior: Clip.antiAlias,
+          
+                    decoration: BoxDecoration(
+                      color: AppColors.appBackground,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    height: 180,
+                    child: character.image.isNotEmpty
+                        ? FadeInImage.assetNetwork(
+                            width: double.infinity,
+                            placeholder: "lib/assets/images/loading.gif",
+                            image: character.image,
+                            fit: BoxFit.cover,
+                          )
+                        : Image.asset(
+                            "lib/assets/images/Placeholder.gif",
+                            fit: BoxFit.cover,
+                          ),
+                  ),
+                  SizedBox(height: 10),
+                  Text(character.name, maxLines: 1, overflow: TextOverflow.ellipsis,style: AppTextStyles.primaryMedium),
+                  Text(character.species, style: AppTextStyles.secondaryMedium),
+                 CharacterStatusWidget(status: character.status)
+                ],
               ),
-              SizedBox(height: 10),
-              Text(character.name, maxLines: 1, overflow: TextOverflow.ellipsis,style: AppTextStyles.primaryMedium),
-              Text(character.species, style: AppTextStyles.secondaryMedium),
-             CharacterStatusWidget(status: character.status)
-            ],
+            ),
           ),
         ),
       ),
