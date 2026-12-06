@@ -1,0 +1,72 @@
+import 'package:flutter/material.dart';
+import 'package:rick_and_morty_app/constants/app_colors.dart';
+
+import 'package:rick_and_morty_app/constants/app_fonts.dart';
+
+class AppTextStyles {
+  // Logo Font: Press Start 2P
+
+  static const TextStyle logoLarge = TextStyle(
+    fontFamily: AppFonts.logoFont,
+    fontSize: 18,
+    fontWeight: FontWeight.w400,
+    color: AppColors.appSecondry,
+  );
+
+  static const TextStyle logoMedium = TextStyle(
+    fontFamily: AppFonts.logoFont,
+    fontSize: 12,
+    fontWeight: FontWeight.w400,
+    color: AppColors.appSecondry,
+  );
+
+  // Primary Font: Open Sans
+  static const TextStyle button = TextStyle(
+    fontFamily: AppFonts.primaryFont,
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+  );
+
+  static const TextStyle primaryLarge = TextStyle(
+    fontFamily: AppFonts.primaryFont,
+    fontSize: 25,
+    fontWeight: FontWeight.w900,
+    color: AppColors.appText,
+  );
+
+  static const TextStyle primaryMedium = TextStyle(
+    fontFamily: AppFonts.primaryFont,
+    fontSize: 16,
+    fontWeight: FontWeight.w800,
+    color: AppColors.appText,
+  );
+
+  static const TextStyle greenLabel = TextStyle(
+    fontFamily: AppFonts.primaryFont,
+    fontSize: 16,
+    fontWeight: FontWeight.w800,
+    color: AppColors.appPrimary,
+  );
+  static const TextStyle blueLabel = TextStyle(
+    fontFamily: AppFonts.primaryFont,
+    fontSize: 16,
+    fontWeight: FontWeight.w800,
+    color: AppColors.appSecondry,
+  );
+
+  // Secondary Font: Inter
+
+  static const TextStyle secondaryLarge = TextStyle(
+    fontFamily: AppFonts.secondaryFont,
+    fontSize: 20,
+    fontWeight: FontWeight.bold,
+    color: AppColors.appText,
+  );
+
+  static const TextStyle secondaryMedium = TextStyle(
+    fontFamily: AppFonts.secondaryFont,
+    fontSize: 15,
+    fontWeight: FontWeight.w600,
+    color: AppColors.appTextSecondary,
+  );
+}

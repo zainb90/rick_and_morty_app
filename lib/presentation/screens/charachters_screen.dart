@@ -3,6 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rick_and_morty_app/buisiness_logic/cubit/characters_cubit.dart';
 import 'package:rick_and_morty_app/constants/app_colors.dart';
 import 'package:rick_and_morty_app/data/models/characters.dart';
+import 'package:rick_and_morty_app/presentation/widgets/character_item.dart';
+import 'package:rick_and_morty_app/presentation/widgets/search_bar_widget.dart';
+import 'package:rick_and_morty_app/presentation/widgets/searched_appbar.dart';
+import 'package:rick_and_morty_app/presentation/widgets/status_filter_widget.dart';
 
 class CharachtersScreen extends StatefulWidget {
   const CharachtersScreen({super.key});
@@ -12,42 +16,77 @@ class CharachtersScreen extends StatefulWidget {
 }
 
 class _CharachtersScreenState extends State<CharachtersScreen> {
-  List<Character>? allCharacters;
+  List<Character> allCharacters = [];
+  List<Character> ?searchedAllCharacters;
+  late List<dynamic> displayedCharacter=[];
   @override
   void initState() {
     super.initState();
-    allCharacters = BlocProvider.of<CharactersCubit>(
-      context,
-    ).getAllCharacters();
+    BlocProvider.of<CharactersCubit>(context).getAllCharacters();
+  }
+
+  void addSearshedForItemsToSearchedList(String searchedCharacter) {
+    final query = searchedCharacter.trim().toLowerCase();
+    setState(() {
+      if (query.isEmpty) {
+        searchedAllCharacters = null;
+        return;
+      }
+      searchedAllCharacters = allCharacters
+          .where((element) => element.name.toLowerCase().startsWith(query))
+          .toList();
+    });
+  }
+
+  Widget blocBuilderWidget() {
+    return BlocBuilder<CharactersCubit, CharactersState>(
+      builder: (context, state) {
+        if (state is CharactersLoaded) {
+          allCharacters = state.characters;
+          return buildLoadedGridView();
+        } else {
+          return showLoadingIndecator();
+        }
+      },
+    );
+  }
+
+  Widget showLoadingIndecator() {
+    return const Center(
+      child: CircularProgressIndicator(color: AppColors.appSecondry),
+    );
+  }
+
+  Widget buildLoadedGridView() {
+    final characterToShow = searchedAllCharacters ??allCharacters ;
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: GridView.builder(
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          childAspectRatio: 0.7,
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 10,
+        ),
+        padding: const EdgeInsets.all(0),
+        itemCount: characterToShow.length,
+        itemBuilder: (context, index) {
+          return CharacterItem(character: characterToShow[index]);
+        },
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment:CrossAxisAlignment.start ,
-          children: [
-
-             Text(
-                'Rick and Morty',
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: AppColors.appSecondry,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            
-            Text(
-            'Characters ',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: AppColors.appText,
-              fontWeight: FontWeight.bold,
-            ),
-                        ),
-          ],
-        ),
-        backgroundColor: AppColors.appBackground,
+      backgroundColor: AppColors.appBackground,
+      appBar: SearchedAppbar(
+        onSearchChanged: addSearshedForItemsToSearchedList,
       ),
+      body: Column(children: [ SearchBarWidget(allCharacters:allCharacters ,onSearchChanged: (result){
+        displayedCharacter=result;
+      },),StatusFilterWidget(), Expanded(child: blocBuilderWidget())]),
     );
   }
 }

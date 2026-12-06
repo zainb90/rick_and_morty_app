@@ -7,4 +7,7 @@ class AppColors {
   static const Color appSurface =Color(0xff1B2638);
   static const Color appText = Color(0xffF5F7FA);
   static const Color appTextSecondary = Color(0xffA0AEC0);
+  static const Color appRed = Color(0xffEF4444);
+
+
 }

@@ -19,5 +19,5 @@ class Character {
         origin = json['origin'],
         location = json['location'],
         image = json['image'],
-        episodes = json['episode'];
+        episodes =List<String>.from(json['episode']);
 }
