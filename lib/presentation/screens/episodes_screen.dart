@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rick_and_morty_app/buisiness_logic/cubit/episode_cubit/episode_cubit.dart';
-import 'package:rick_and_morty_app/constants/app_colors.dart';
-import 'package:rick_and_morty_app/constants/app_text_style.dart';
+import 'package:rick_and_morty_app/helper/constants/app_colors.dart';
+import 'package:rick_and_morty_app/helper/constants/app_text_style.dart';
 import 'package:rick_and_morty_app/data/models/episodes.dart';
 import 'package:rick_and_morty_app/presentation/widgets/episode_list_view_item.dart';
 import 'package:rick_and_morty_app/presentation/widgets/search_bar_widget.dart';
@@ -52,6 +52,7 @@ class _EpisodesScreenState extends State<EpisodesScreen> {
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
+        
         backgroundColor: AppColors.appBackground,
         title: Text("Episodes Archive", style: AppTextStyles.logoLarge),
         toolbarHeight: 100,

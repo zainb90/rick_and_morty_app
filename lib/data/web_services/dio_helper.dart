@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:rick_and_morty_app/constants/string.dart';
+import 'package:rick_and_morty_app/helper/constants/string.dart';
 
 class DioHelper {
   static Dio createDio() {

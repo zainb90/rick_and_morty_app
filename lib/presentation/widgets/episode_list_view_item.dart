@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_app/constants/app_colors.dart';
-import 'package:rick_and_morty_app/constants/app_text_style.dart';
+import 'package:rick_and_morty_app/helper/constants/app_colors.dart';
+import 'package:rick_and_morty_app/helper/constants/app_text_style.dart';
+import 'package:rick_and_morty_app/helper/constants/string.dart';
 import 'package:rick_and_morty_app/data/models/episodes.dart';
 import 'package:rick_and_morty_app/presentation/widgets/episode_badge.dart';
 
@@ -19,8 +20,10 @@ class EpisodeListViewItem extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       
 
-      //TODO make this tap function
-      onTap: () {},
+     
+      onTap: () {
+        Navigator.pushNamed(context,arguments: episode, episodeDetailsScreen );
+      }, 
       child: Container(
         height: 150,
         margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),

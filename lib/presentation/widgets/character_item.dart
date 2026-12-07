@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_app/constants/app_colors.dart';
-import 'package:rick_and_morty_app/constants/app_text_style.dart';
-import 'package:rick_and_morty_app/constants/string.dart';
+import 'package:rick_and_morty_app/helper/constants/app_colors.dart';
+import 'package:rick_and_morty_app/helper/constants/app_text_style.dart';
+import 'package:rick_and_morty_app/helper/constants/string.dart';
 import 'package:rick_and_morty_app/data/models/characters.dart';
 import 'package:rick_and_morty_app/presentation/widgets/character_status_widget.dart';
 

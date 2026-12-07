@@ -12,4 +12,19 @@ class EpisodesRepositry {
 
     return results.map((epis)=> Episode.fromJson(epis)).toList();
   }
+
+    Future <List<Episode>> getEpisodesById()async{
+    final episodesRepositry = await episodesWebSevices.getAllEpisodes();
+    final List results = episodesRepositry;
+
+    return results.map((epis)=> Episode.fromJson(epis)).toList();
+  }
+  Future<Episode> getEpisodeByUrl(String url) async {
+  final result = await episodesWebSevices.getEpisodeByUrl(url);
+
+  return Episode.fromJson(result);
+}
+
+
+
 }

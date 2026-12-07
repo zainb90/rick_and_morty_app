@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_app/constants/app_colors.dart';
-import 'package:rick_and_morty_app/constants/app_text_style.dart';
+import 'package:rick_and_morty_app/helper/constants/app_colors.dart';
+import 'package:rick_and_morty_app/helper/constants/app_text_style.dart';
 import 'package:rick_and_morty_app/data/models/character_info_card_model.dart';
 
 class CharacterGridInfoCardWidget extends StatefulWidget {
@@ -8,10 +8,12 @@ class CharacterGridInfoCardWidget extends StatefulWidget {
   const CharacterGridInfoCardWidget({super.key, required this.item});
 
   @override
-  State<CharacterGridInfoCardWidget> createState() => _CharacterGridInfoCardWidgetState();
+  State<CharacterGridInfoCardWidget> createState() =>
+      _CharacterGridInfoCardWidgetState();
 }
 
-class _CharacterGridInfoCardWidgetState extends State<CharacterGridInfoCardWidget> {
+class _CharacterGridInfoCardWidgetState
+    extends State<CharacterGridInfoCardWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -29,14 +31,21 @@ class _CharacterGridInfoCardWidgetState extends State<CharacterGridInfoCardWidge
           Row(
             children: [
               Icon(widget.item.icon, color: widget.item.titleColor),
-              SizedBox(width: 10,),
+              SizedBox(width: 10),
               Text(
                 widget.item.title,
-                style: AppTextStyles.labelLite.copyWith(color: widget.item.titleColor),
+                style: AppTextStyles.labelLite.copyWith(
+                  color: widget.item.titleColor,
+                ),
               ),
             ],
           ),
-          Text(widget.item.value, style: AppTextStyles.primaryMedium,)
+          Text(
+            widget.item.value,
+            style: AppTextStyles.primaryMedium,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ],
       ),
     );

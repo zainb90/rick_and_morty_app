@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_app/constants/app_colors.dart';
+import 'package:rick_and_morty_app/helper/constants/app_colors.dart';
 import 'package:rick_and_morty_app/data/models/character_info_card_model.dart';
 import 'package:rick_and_morty_app/data/models/characters.dart';
 import 'package:rick_and_morty_app/presentation/widgets/character_grid_info_card_widget.dart';

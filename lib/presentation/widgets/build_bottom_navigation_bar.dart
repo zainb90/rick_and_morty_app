@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_app/constants/app_colors.dart';
-import 'package:rick_and_morty_app/constants/app_text_style.dart';
+import 'package:rick_and_morty_app/helper/constants/app_colors.dart';
+import 'package:rick_and_morty_app/helper/constants/app_text_style.dart';
 
 class BuildBottomNavigationBar extends StatelessWidget {
     final int selectedIndex;

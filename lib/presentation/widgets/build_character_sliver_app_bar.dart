@@ -1,10 +1,11 @@
 
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_app/constants/app_colors.dart';
-import 'package:rick_and_morty_app/constants/app_text_style.dart';
+import 'package:rick_and_morty_app/helper/constants/app_colors.dart';
+import 'package:rick_and_morty_app/helper/constants/app_icons.dart';
+import 'package:rick_and_morty_app/helper/constants/app_text_style.dart';
 import 'package:rick_and_morty_app/data/models/characters.dart';
 
-  Widget buildSliverAppBar(BuildContext context, Character character) {
+  Widget buildCharacterSliverAppBar(BuildContext context, Character character) {
     return SliverAppBar(
       expandedHeight: 350,
       pinned: true,
@@ -14,12 +15,7 @@ import 'package:rick_and_morty_app/data/models/characters.dart';
         onPressed: () {
           Navigator.pop(context);
         },
-        icon: Icon(
-          Icons.arrow_back_ios_rounded,
-
-          color: AppColors.appText,
-          size: 30,
-        ),
+        icon: AppIcons.appBackIcon,
       ),
       flexibleSpace: FlexibleSpaceBar(
         centerTitle: false,

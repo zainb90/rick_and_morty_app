@@ -11,13 +11,16 @@ class CharactersCubit extends Cubit<CharactersState> {
     : super(CharactersInitial());
   List<Character> myCharacters = [];
 
-
-  
-  List<Character> getAllCharacters() {
+  Future<void> getAllCharacters() async {
     charactersRepository.getAllCharacters().then((characters) {
-      myCharacters = characters;
       emit(CharactersLoaded(characters));
     });
-    return myCharacters;
+  }
+
+  Future<void> getCharacterById(List<int> ids) async {
+    emit(CharactersLaoding());
+    charactersRepository
+        .getCharactersById(ids)
+        .then((characters) => emit(CharactersLoaded(characters)));
   }
 }

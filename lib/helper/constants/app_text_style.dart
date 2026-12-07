@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:rick_and_morty_app/constants/app_colors.dart';
+import 'package:rick_and_morty_app/helper/constants/app_colors.dart';
 
-import 'package:rick_and_morty_app/constants/app_fonts.dart';
+import 'package:rick_and_morty_app/helper/constants/app_fonts.dart';
 
 class AppTextStyles {
   // Logo Font: Press Start 2P
@@ -19,6 +19,7 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
     color: AppColors.appSecondry,
   );
+  
 
   // Primary Font: Open Sans
   static const TextStyle button = TextStyle(

@@ -13,4 +13,13 @@ class CharactersRepository {
 
     return results.map((char) => Character.fromJson(char)).toList();
   }
+
+    Future<List<Character>> getCharactersById(List<int>ids) async {
+    final charactersResponse = await charactersWebServices.getCharactersById(ids);
+    final List results = charactersResponse;
+
+    return results.map((char) => Character.fromJson(char)).toList();
+  }
+
+  
 }

@@ -8,13 +8,16 @@ part 'episode_state.dart';
 class EpisodeCubit extends Cubit<EpisodeState> {
   final EpisodesRepositry episodesRepositry;
   EpisodeCubit({required this.episodesRepositry}) : super(EpisodeInitial());
-  List <Episode> myEpisodes=[];
+  List<Episode> myEpisodes = [];
 
-  List<Episode> getAllEpisodes(){
-    episodesRepositry.getAllEpisodes().then((episodes){
-      myEpisodes=episodes;
-      emit(EpisodeLoaded(episodes));
-    });
-    return myEpisodes;
+  Future<void> getAllEpisodes() async {
+    final episodes = await episodesRepositry.getAllEpisodes();
+
+    myEpisodes = episodes;
+    emit(EpisodeLoaded(episodes));
+  }
+
+  Future<Episode> getEpisodeByUrl(String url) async {
+    return await episodesRepositry.getEpisodeByUrl(url);
   }
 }

@@ -13,4 +13,12 @@ class Episode {
       episodeHexl = json["episode"],
       episodeCharacters = List<String>.from(json["characters"]),
       episodeUrl = json["url"];
+
+
+
+  List<int> get charactersIds {
+    return episodeCharacters
+        .map((url) => int.parse(Uri.parse(url).pathSegments.last))
+        .toList();
+  }
 }

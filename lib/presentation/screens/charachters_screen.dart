@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rick_and_morty_app/buisiness_logic/cubit/character_cubit/characters_cubit.dart';
-import 'package:rick_and_morty_app/constants/app_colors.dart';
+import 'package:rick_and_morty_app/helper/constants/app_colors.dart';
 import 'package:rick_and_morty_app/data/models/characters.dart';
 import 'package:rick_and_morty_app/presentation/widgets/character_item.dart';
 import 'package:rick_and_morty_app/presentation/widgets/search_bar_widget.dart';
