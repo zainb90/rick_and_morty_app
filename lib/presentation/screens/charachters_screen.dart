@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rick_and_morty_app/buisiness_logic/cubit/characters_cubit.dart';
+import 'package:rick_and_morty_app/buisiness_logic/cubit/character_cubit/characters_cubit.dart';
 import 'package:rick_and_morty_app/constants/app_colors.dart';
 import 'package:rick_and_morty_app/data/models/characters.dart';
 import 'package:rick_and_morty_app/presentation/widgets/character_item.dart';
 import 'package:rick_and_morty_app/presentation/widgets/search_bar_widget.dart';
 import 'package:rick_and_morty_app/presentation/widgets/searched_appbar.dart';
+import 'package:rick_and_morty_app/presentation/widgets/show_loading_indecator.dart';
 import 'package:rick_and_morty_app/presentation/widgets/status_filter_widget.dart';
 
 class CharachtersScreen extends StatefulWidget {
@@ -44,17 +45,13 @@ class _CharachtersScreenState extends State<CharachtersScreen> {
           allCharacters = state.characters;
           return buildLoadedGridView();
         } else {
-          return showLoadingIndecator();
+          return ShowLoadingIndecator();
         }
       },
     );
   }
 
-  Widget showLoadingIndecator() {
-    return const Center(
-      child: CircularProgressIndicator(color: AppColors.appSecondry),
-    );
-  }
+
 
   Widget buildLoadedGridView() {
     final characterToShow = searchedAllCharacters ?? allCharacters;
@@ -88,11 +85,14 @@ class _CharachtersScreenState extends State<CharachtersScreen> {
           SearchBarWidget(
             allCharacters: allCharacters,
             onSearchChanged: (value) {},
+            hintText: "Search name, gender, or rift..",
           ),
           StatusFilterWidget(),
           Expanded(child: blocBuilderWidget()),
         ],
       ),
+      
     );
   }
 }
+

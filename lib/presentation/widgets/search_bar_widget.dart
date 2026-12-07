@@ -6,10 +6,12 @@ import 'package:rick_and_morty_app/data/models/characters.dart';
 class SearchBarWidget extends StatefulWidget {
   final List<Character> allCharacters;
   final ValueChanged<List> onSearchChanged;
+  final String hintText;
   const SearchBarWidget({
     super.key,
     required this.allCharacters,
     required this.onSearchChanged,
+    required this.hintText
   });
 
   @override
@@ -35,7 +37,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
         controller: _searchTextController,
         backgroundColor: WidgetStatePropertyAll(AppColors.appSurface),
         leading: Icon(Icons.search, color: AppColors.appTextSecondary),
-        hintText: "Search name, gender, or rift..",
+        hintText: widget.hintText,
         hintStyle: WidgetStatePropertyAll(AppTextStyles.secondaryMedium),
         padding: WidgetStatePropertyAll(EdgeInsetsGeometry.only(left: 16)),
         textStyle: WidgetStatePropertyAll(AppTextStyles.primaryMedium),

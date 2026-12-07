@@ -23,7 +23,7 @@ class AppTextStyles {
   // Primary Font: Open Sans
   static const TextStyle button = TextStyle(
     fontFamily: AppFonts.primaryFont,
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: FontWeight.w600,
   );
 
@@ -76,5 +76,11 @@ class AppTextStyles {
     fontSize: 16,
     fontWeight: FontWeight.w600,
     color: AppColors.appTextSecondary,
+  );
+    static const TextStyle secondarySmall = TextStyle(
+    fontFamily: AppFonts.secondaryFont,
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+    color: AppColors.appPrimary,
   );
 }
